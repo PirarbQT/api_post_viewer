@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:api_post_viewer/models/post_model.dart';
 import 'package:api_post_viewer/services/api_service.dart';
+import 'package:api_post_viewer/models/post_model.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,10 +9,12 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'API Post Viewer',
+      debugShowCheckedModeBanner: false,
+      title: 'Flutter Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
@@ -64,6 +66,13 @@ class _PostListScreenState extends State<PostListScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Text(
+                          'USER ID: ${post.userId}',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         Text(
                           '${post.id}. ${post.title}',
                           style: const TextStyle(
